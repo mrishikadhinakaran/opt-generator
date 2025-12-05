@@ -1,26 +1,25 @@
 <?php
-
-/**
+/*
  * Generate a 6-digit numeric verification code.
  */
 function generateVerificationCode(): string {
-    // Generate a random 6-digit number
+    // Generate a random number
     return str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
 }
 
-/**
+/*
  * Check if an email is already registered.
  */
 function isEmailRegistered(string $email): bool {
     $file = __DIR__ . '/registered_emails.txt';
     if (!file_exists($file)) {
-        return false; // File doesn't exist, so email can't be registered
+        return false;
     }
 
     $emails = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 
     if ($emails === false) {
-        return false; // Could not read file
+        return false; 
     }
 
     return in_array(trim($email), array_map('trim', $emails));
@@ -31,7 +30,7 @@ function isEmailRegistered(string $email): bool {
  */
 function registerEmail(string $email): bool {
   $file = __DIR__ . '/registered_emails.txt';
-    // Check if email is already registered
+    // email is already registered
     if (isEmailRegistered($email)) {
         // In a cron job or background process, use error_log instead of echo
         if (php_sapi_name() === 'cli') {

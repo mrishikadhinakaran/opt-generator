@@ -15,14 +15,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $verificationCode = generateVerificationCode();
                 $_SESSION['unsubscribe_email'] = $email;
                 $_SESSION['unsubscribe_verification_code'] = $verificationCode;
-
                 // Simulate sending confirmation email with code
                 $subject = "Confirm Unsubscription";
                 $body = "<p>To confirm unsubscription, use this code: <strong>" . htmlspecialchars($verificationCode) . "</strong></p>";
                 $headers = "From: no-reply@example.com\r\n";
                 $headers .= "MIME-Version: 1.0\r\n";
                 $headers .= "Content-type: text/html; charset=UTF-8\r\n";
-
                 // In a real application, use mail() or a library
                 if (mail($email, $subject, $body, $headers)) {
                     $message = "A confirmation code has been sent to " . htmlspecialchars($email) . ". Please enter the code below to confirm unsubscription.";

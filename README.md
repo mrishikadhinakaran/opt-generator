@@ -1,12 +1,9 @@
 # GH-timeline
-
 This project is a PHP-based email verification system where users register using their email, receive a verification code, and subscribe to GitHub timeline updates. A CRON job fetches the latest GitHub timeline every 5 minutes and sends updates to registered users via email.
 
 ---
-
-## 🚀 Your Task
-
-Your objective is to implement the functionality in the **src/** directory while following these rules:
+## Our Task
+Our objective is to implement the functionality in the **src/** directory while following these rules:
 
 ✅ **DO NOT** change function names or modify the file structure.  
 
@@ -25,7 +22,7 @@ Your objective is to implement the functionality in the **src/** directory while
 ✅ Implement `unsubscribe.php` to handle email unsubscription.
 
 ---
-## 📝 Submission Steps [ Non adherence to this will cause disqualification ]
+## Submission Steps [ Non adherence to this will cause disqualification ]
 1. **Clone** the repository to your local machine.  ⚠️ Do not **Fork** the repo to your personal profile.
 2. **Create a new branch** from the `main` branch. **Do not** push code directly to `main`.  
 3. **Implement** the required features inside the `src/` directory.  
@@ -39,7 +36,7 @@ Your objective is to implement the functionality in the **src/** directory while
 
 ---
 
-## ⚠️ Important Notes
+## Important Notes
 
 All form elements should always be visible on the page and should not be conditionally rendered. This ensures the assignment can be tested properly at the appropriate steps.
 
@@ -49,7 +46,7 @@ Please ensure that if the base repository shows the original template repo, upda
 
 ---
 
-## 📌 Features to Implement
+## Features to Implement
 
 ### 1️⃣ **Email Verification**
 - Users enter their email in a form.
@@ -72,7 +69,7 @@ Please ensure that if the base repository shows the original template repo, upda
 
 ---
 
-## 📜 File Details & Function Stubs
+## File Details & Function Stubs
 
 You **must** implement the following functions inside `functions.php`:
 
@@ -123,7 +120,7 @@ function sendGitHubUpdatesToSubscribers() {
 
 ---
 
-### 🚀 How It Should Work
+### How It Should Work
 
 - The `setup_cron.sh` script should register a **CRON job** that executes `cron.php` every 5 minutes.
 - The CRON job **must be automatically added** when the script runs.
